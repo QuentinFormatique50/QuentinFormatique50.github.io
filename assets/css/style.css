@@ -510,15 +510,6 @@ img, svg { display: block; max-width: 100%; }
 .checkbox input { width: auto; margin-top: 3px; accent-color: var(--brand); }
 .checkbox a { font-weight: 600; }
 
-.hp {
-  position: absolute !important;
-  left: -9999px !important;
-  width: 1px !important;
-  height: 1px !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-
 .form-status {
   display: none;
   margin-top: 14px;
