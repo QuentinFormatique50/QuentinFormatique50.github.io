@@ -16,24 +16,22 @@ jekyll serve
 
 ### 1. Formulaire de contact
 
-Le formulaire utilise [Web3Forms](https://web3forms.com) (gratuit, jusqu'à 250 messages/mois) car GitHub Pages ne peut pas exécuter de code serveur.
+Le formulaire utilise [FormSubmit](https://formsubmit.co) (gratuit, sans compte) car GitHub Pages ne peut pas exécuter de code serveur. Web3Forms n'est plus utilisé : son offre gratuite bloque les sous-domaines gratuits comme `github.io` (le formulaire fonctionnait sur `localhost` mais pas en ligne).
 
-La clé Web3Forms est **déjà renseignée** dans `index.html` (champ `access_key`). Pour la remplacer :
+L'envoi se fait vers `quentinformatique50@proton.me` via l'attribut `action` du formulaire dans `index.html` ; le JavaScript bascule automatiquement sur l'endpoint AJAX (`https://formsubmit.co/ajax/…`).
 
-```html
-<input type="hidden" name="access_key" value="TA_CLE">
-```
+**Activation obligatoire** : la première soumission déclenche un e-mail d'activation FormSubmit dans la boîte Proton Mail. Il faut cliquer une seule fois sur le lien « Activate Form » pour recevoir ensuite tous les messages. Tant que le formulaire n'est pas activé, les demandes sont mises en attente (30 jours) et un nouvel e-mail d'activation est envoyé.
 
-Pense à activer la **restriction de domaine** dans le tableau de bord Web3Forms pour éviter que ta clé soit utilisée depuis un autre site.
-
-> Alternative : Formspree (50 messages/mois) ou Formsubmit (sans compte, mais l'e-mail est exposé dans le code).
+Pour changer l'adresse de réception, remplace l'adresse dans l'attribut `action` (et réactive le formulaire avec la nouvelle adresse).
 
 ### 2. Mentions légales et confidentialité
 
-Complète les champs entre crochets dans :
+Les mentions légales et la politique de confidentialité sont complétées dans :
 
 - `mentions-legales.md` (nom, statut, SIRET, adresse, responsable de publication) ;
 - `politique-confidentialite.md` (date, statut, adresse).
+
+Pense à mettre à jour ces informations (notamment la date) si ta situation change.
 
 Ces pages sont obligatoires pour un site professionnel en France.
 

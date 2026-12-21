@@ -51,32 +51,31 @@
       reveals.forEach(function (el) { el.classList.add('in'); });
     }
 
-    /* Formulaire de contact (Web3Forms) */
+    /* Formulaire de contact (FormSubmit) */
     var form = document.querySelector('#contact-form');
     if (!form) return;
 
     var status = form.querySelector('.form-status');
     var submit = form.querySelector('button[type="submit"]');
+    var endpoint = form.action.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/');
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
-
-      var keyInput = form.querySelector('input[name="access_key"]');
-      var key = keyInput ? keyInput.value.trim() : '';
-      if (!key || key.indexOf('YOUR_') === 0) {
-        showStatus('error', "Le formulaire n'est pas encore configuré. Écrivez directement à quentinformatique50@proton.me.");
-        return;
-      }
 
       var originalLabel = submit.textContent;
       submit.disabled = true;
       submit.textContent = 'Envoi…';
       showStatus('', '');
 
-      fetch(form.action, {
+      var payload = {};
+      new FormData(form).forEach(function (value, key) {
+        payload[key] = value;
+      });
+
+      fetch(endpoint, {
         method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' }
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload)
       })
         .then(function (response) {
           return response.json().then(function (data) {
@@ -84,15 +83,20 @@
           });
         })
         .then(function (result) {
-          if (result.ok && result.data.success) {
+          if (result.ok && String(result.data.success) === 'true') {
             form.reset();
             showStatus('ok', 'Merci ! Votre demande a bien été envoyée. Je vous réponds sous 24 h ouvrées.');
-          } else {
-            throw new Error(result.data.message || 'Erreur inconnue');
+            return;
           }
+          var message = result.data.message || '';
+          if (/activation/i.test(message)) {
+            showStatus('err', "Le formulaire n'est pas encore actif. Écrivez directement à quentinformatique50@proton.me.");
+            return;
+          }
+          throw new Error(message || 'Erreur inconnue');
         })
         .catch(function () {
-          showStatus('error', "L'envoi a échoué. Réessayez ou écrivez à quentinformatique50@proton.me.");
+          showStatus('err', "L'envoi a échoué. Réessayez ou écrivez à quentinformatique50@proton.me.");
         })
         .finally(function () {
           submit.disabled = false;

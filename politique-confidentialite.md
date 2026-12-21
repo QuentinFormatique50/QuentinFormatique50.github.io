@@ -7,11 +7,11 @@ permalink: /politique-confidentialite/
 
 # Politique de confidentialité
 
-Dernière mise à jour : [date à compléter]
+Dernière mise à jour : 22 décembre 2026
 
 ## Qui collecte vos données ?
 
-QuentinFormatique, [statut et adresse à compléter].  
+QuentinFormatique, micro-entrepreneur, 11 rue du 18 Juin 1944, 50270 Saint-Georges-de-la-Rivière.  
 Contact : [quentinformatique50@proton.me](mailto:quentinformatique50@proton.me)
 
 ## Quelles données sont collectées ?
@@ -29,7 +29,7 @@ Ces données servent à répondre à votre demande de devis. La base légale est
 
 ## Qui reçoit vos données ?
 
-- **Web3Forms**, service d'envoi de formulaires, traite la soumission ;
+- **FormSubmit** (Devro LABS), service d'envoi de formulaires, traite la soumission ;
 - votre message est ensuite reçu sur la boîte **Proton Mail** de QuentinFormatique.
 
 Aucune donnée n'est vendue ni utilisée à des fins publicitaires.

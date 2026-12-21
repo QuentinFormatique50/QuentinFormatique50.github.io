@@ -9,13 +9,13 @@ permalink: /mentions-legales/
 
 ## Éditeur du site
 
-- **Nom** : Quentin [NOM À COMPLÉTER]
-- **Statut** : [micro-entrepreneur / entrepreneur individuel — à compléter]
-- **SIRET** : [à compléter]
-- **Adresse** : [à compléter]
+- **Nom** : Ricardo Quentin
+- **Statut** : micro-entrepreneur
+- **SIRET** : 991 325 762 00011
+- **Adresse** : 11 rue du 18 Juin 1944, 50270 Saint-Georges-de-la-Rivière
 - **E-mail** : [quentinformatique50@proton.me](mailto:quentinformatique50@proton.me)
 - **Téléphone** : [+33 7 66 73 76 64](tel:+33766737664)
-- **Responsable de la publication** : Quentin [NOM À COMPLÉTER]
+- **Responsable de la publication** : Ricardo Quentin
 
 ## Hébergement
 
