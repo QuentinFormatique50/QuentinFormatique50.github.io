@@ -77,14 +77,22 @@
     var status = form.querySelector('.form-status');
     var submit = form.querySelector('button[type="submit"]');
     var endpoint = form.action.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/');
+    var originalLabel = submit.textContent;
+    var sending = false;
+    var slowTimer = null;
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
+      if (sending) return;
+      sending = true;
 
-      var originalLabel = submit.textContent;
       submit.disabled = true;
-      submit.textContent = 'Envoi…';
-      showStatus('', '');
+      submit.setAttribute('aria-busy', 'true');
+      submit.textContent = 'Envoi en cours…';
+      showStatus('pending', "Envoi en cours… Merci de patienter, cela peut prendre quelques dizaines de secondes. Ne rechargez pas la page.");
+      slowTimer = window.setTimeout(function () {
+        showStatus('pending', "L'envoi prend un peu plus de temps que prévu. Merci de patienter encore, ne rechargez pas la page.");
+      }, 15000);
 
       var payload = {};
       new FormData(form).forEach(function (value, key) {
@@ -118,7 +126,10 @@
           showStatus('err', "L'envoi a échoué. Réessayez ou écrivez à quentinformatique50@proton.me.");
         })
         .finally(function () {
+          window.clearTimeout(slowTimer);
+          sending = false;
           submit.disabled = false;
+          submit.removeAttribute('aria-busy');
           submit.textContent = originalLabel;
         });
     });
@@ -126,7 +137,7 @@
     function showStatus(type, message) {
       status.className = 'form-status';
       status.textContent = message;
-      if (type) status.classList.add(type === 'ok' ? 'ok' : 'err');
+      if (type) status.classList.add(type);
     }
   });
 })();
