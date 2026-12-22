@@ -1,0 +1,83 @@
+hero:
+  eyebrow: "Intervention locale & à distance"
+  title: "Dépannage informatique"
+  title_highlight: "en toute tranquillité"
+  lead: "Windows, Linux et logiciels libres : je répare, j'installe et j'optimise votre ordinateur, entre Portbail et Barneville-Carteret."
+  primary_cta: "Demander un devis gratuit"
+  secondary_cta: "Voir les services"
+  badges:
+    - "Devis gratuit"
+    - "À domicile ou à distance"
+    - "Sans abonnement"
+  card:
+    title: "Diagnostic système"
+    items:
+      - label: "Windows"
+        status: "Optimisé"
+      - label: "Linux"
+        status: "Installé"
+      - label: "Open source"
+        status: "Configuré"
+      - label: "Virus & lenteurs"
+        status: "Traités"
+    foot: "Réponse sous 24 h · Lundi & mardi"
+
+services:
+  kicker: "Nos services"
+  title: "Un ordinateur qui fonctionne, tout simplement."
+  intro: "Des solutions concrètes pour réparer, sécuriser et faire durer votre matériel — sans jargon inutile."
+  items:
+    - icon: windows
+      title: "Windows"
+      description: "Dépannage expert, optimisation du système et suppression de virus pour un PC Windows rapide et sécurisé au quotidien."
+    - icon: linux
+      title: "Linux"
+      description: "Installation de distributions libres (Ubuntu, Linux Mint). Un système stable, gratuit et respectueux de votre vie privée."
+    - icon: open-source
+      title: "Open source"
+      description: "Conseils et migration vers des logiciels libres et gratuits performants. Libérez-vous des abonnements et des formats fermés."
+
+steps:
+  kicker: "Comment ça se passe"
+  title: "Simple, transparent, sans surprise."
+  items:
+    - title: "Vous me contactez"
+      text: "Décrivez la panne via le formulaire, par e-mail ou par téléphone."
+    - title: "Diagnostic & devis"
+      text: "Je vous réponds sous 24 h avec un diagnostic et un devis gratuit."
+    - title: "Intervention"
+      text: "Sur place ou à distance, je répare et je vous explique ce qui a été fait."
+
+info:
+  cards:
+    - icon: remote
+      title: "Assistance à distance"
+      text: "Dépannage et conseils pour vos systèmes Windows et Linux. J'interviens à distance pour résoudre vos incidents techniques et vous guider vers les meilleures alternatives logicielles libres."
+      points:
+        - "Prise en main sécurisée"
+        - "Sans déplacement"
+        - "Idéal pour les petits blocages"
+    - icon: deposit
+      title: "Dépôt sur place"
+      text: "Vous pouvez déposer votre ordinateur sur place, sans rendez-vous, les lundi et mardi de 9 h à 18 h."
+      points:
+        - "Lundi et mardi, 9 h – 18 h"
+        - "Devis gratuit avant intervention"
+        - "Zone : Portbail · Barneville-Carteret"
+
+gallery:
+  kicker: "En images"
+  title: "Quelques photos"
+  intro: "Un aperçu de mon atelier et de mes interventions."
+  images: []
+
+contact:
+  kicker: "Contact"
+  title: "Un souci ? Parlons-en."
+  intro: "Décrivez votre panne : je vous réponds sous 24 h avec un devis gratuit."
+  email: "quentinformatique50@proton.me"
+  phone_label: "+33 7 66 73 76 64"
+  phone_href: "+33766737664"
+  hours: "Lundi et mardi, 9 h – 18 h"
+  zone: "Portbail · Barneville-Carteret"
+  note: "Devis gratuit et sans engagement. Réponse sous 24 h ouvrées."

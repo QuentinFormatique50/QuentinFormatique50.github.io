@@ -14,6 +14,17 @@ jekyll serve
 
 ## Personnaliser
 
+### Modifier le site avec Pages CMS (interface graphique)
+
+Le contenu de la page d'accueil est dans `_data/home.yml` et décrit par `.pages.yml` à la racine du dépôt.
+
+1. Va sur [app.pagescms.org](https://app.pagescms.org) et connecte-toi (compte GitHub `QuentinFormatique50`).
+2. Ajoute le dépôt `QuentinFormatique50.github.io`.
+3. Ouvre **Page d'accueil** : tu peux modifier les textes (bandeau, services, étapes, encarts, contact) et ajouter des photos dans **Galerie photos**.
+4. Clique sur **Save** : Pages CMS crée un commit et GitHub Pages republie le site en 1 à 2 minutes.
+
+Les images envoyées sont stockées dans `assets/img/`. La galerie n'apparaît sur le site que lorsqu'au moins une photo est ajoutée.
+
 ### 1. Formulaire de contact
 
 Le formulaire utilise [FormSubmit](https://formsubmit.co) (gratuit, sans compte) car GitHub Pages ne peut pas exécuter de code serveur. Web3Forms n'est plus utilisé : son offre gratuite bloque les sous-domaines gratuits comme `github.io` (le formulaire fonctionnait sur `localhost` mais pas en ligne).
@@ -38,8 +49,8 @@ Ces pages sont obligatoires pour un site professionnel en France.
 ### 3. Couleurs et textes
 
 - Couleurs : variables en haut de `assets/css/style.css` (`--brand`, `--brand-2`, etc.).
-- Textes : directement dans `index.html`.
-- Coordonnées : `index.html`, `_includes/footer.html` et `_config.yml`.
+- Textes : dans `_data/home.yml` (ou via Pages CMS) ; la structure HTML est dans `index.html`.
+- Coordonnées : `_data/home.yml` (section `contact`), `_includes/header.html`, `_includes/footer.html` et `_config.yml`.
 
 ## Publier sur GitHub Pages
 

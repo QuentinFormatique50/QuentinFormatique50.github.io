@@ -3,36 +3,36 @@ layout: default
 title: Dépannage informatique à Portbail et Barneville-Carteret
 description: Dépannage Windows et Linux, installation de logiciels libres, assistance à distance et dépôt sur place. Devis gratuit entre Portbail et Barneville-Carteret.
 ---
+{% assign home = site.data.home %}
 
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-copy">
-      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Intervention locale &amp; à distance</span>
-      <h1>Dépannage informatique<br><span class="gradient-text">en toute tranquillité</span></h1>
-      <p class="lead">Windows, Linux et logiciels libres : je répare, j'installe et j'optimise votre ordinateur, entre Portbail et Barneville-Carteret.</p>
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{{ home.hero.eyebrow }}</span>
+      <h1>{{ home.hero.title }}<br><span class="gradient-text">{{ home.hero.title_highlight }}</span></h1>
+      <p class="lead">{{ home.hero.lead }}</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#contact">Demander un devis gratuit</a>
-        <a class="btn btn-ghost" href="#services">Voir les services</a>
+        <a class="btn btn-primary" href="#contact">{{ home.hero.primary_cta }}</a>
+        <a class="btn btn-ghost" href="#services">{{ home.hero.secondary_cta }}</a>
       </div>
       <div class="hero-badges">
-        <span>✓ Devis gratuit</span>
-        <span>✓ À domicile ou à distance</span>
-        <span>✓ Sans abonnement</span>
+        {% for badge in home.hero.badges %}
+        <span>✓ {{ badge }}</span>
+        {% endfor %}
       </div>
     </div>
 
     <div class="hero-card reveal" aria-hidden="true">
       <div class="hero-card__bar">
         <span class="dots"><i></i><i></i><i></i></span>
-        Diagnostic système
+        {{ home.hero.card.title }}
       </div>
       <ul>
-        <li><span>Windows</span><span class="pill-ok">Optimisé</span></li>
-        <li><span>Linux</span><span class="pill-ok">Installé</span></li>
-        <li><span>Open source</span><span class="pill-ok">Configuré</span></li>
-        <li><span>Virus &amp; lenteurs</span><span class="pill-ok">Traités</span></li>
+        {% for item in home.hero.card.items %}
+        <li><span>{{ item.label }}</span><span class="pill-ok">{{ item.status }}</span></li>
+        {% endfor %}
       </ul>
-      <div class="hero-card__foot">Réponse sous 24 h · Lundi &amp; mardi</div>
+      <div class="hero-card__foot">{{ home.hero.card.foot }}</div>
     </div>
   </div>
 </section>
@@ -40,38 +40,29 @@ description: Dépannage Windows et Linux, installation de logiciels libres, assi
 <section class="section" id="services">
   <div class="section-inner">
     <div class="section-head reveal">
-      <span class="kicker">Nos services</span>
-      <h2>Un ordinateur qui fonctionne, tout simplement.</h2>
-      <p>Des solutions concrètes pour réparer, sécuriser et faire durer votre matériel — sans jargon inutile.</p>
+      <span class="kicker">{{ home.services.kicker }}</span>
+      <h2>{{ home.services.title }}</h2>
+      <p>{{ home.services.intro }}</p>
     </div>
 
     <div class="services">
+      {% for service in home.services.items %}
       <article class="service reveal">
         <div class="service__icon" aria-hidden="true">
+          {% case service.icon %}
+          {% when 'windows' %}
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
-        </div>
-        <span class="service__num">01</span>
-        <h3>Windows</h3>
-        <p>Dépannage expert, optimisation du système et suppression de virus pour un PC Windows rapide et sécurisé au quotidien.</p>
-      </article>
-
-      <article class="service reveal">
-        <div class="service__icon" aria-hidden="true">
+          {% when 'linux' %}
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M13 15h4"/></svg>
-        </div>
-        <span class="service__num">02</span>
-        <h3>Linux</h3>
-        <p>Installation de distributions libres (Ubuntu, Linux Mint). Un système stable, gratuit et respectueux de votre vie privée.</p>
-      </article>
-
-      <article class="service reveal">
-        <div class="service__icon" aria-hidden="true">
+          {% when 'open-source' %}
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg>
+          {% endcase %}
         </div>
-        <span class="service__num">03</span>
-        <h3>Open source</h3>
-        <p>Conseils et migration vers des logiciels libres et gratuits performants. Libérez-vous des abonnements et des formats fermés.</p>
+        <span class="service__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.description }}</p>
       </article>
+      {% endfor %}
     </div>
   </div>
 </section>
@@ -79,26 +70,18 @@ description: Dépannage Windows et Linux, installation de logiciels libres, assi
 <section class="section section-alt">
   <div class="section-inner">
     <div class="section-head reveal">
-      <span class="kicker">Comment ça se passe</span>
-      <h2>Simple, transparent, sans surprise.</h2>
+      <span class="kicker">{{ home.steps.kicker }}</span>
+      <h2>{{ home.steps.title }}</h2>
     </div>
 
     <div class="steps">
+      {% for step in home.steps.items %}
       <div class="step reveal">
-        <span class="step__num">1</span>
-        <h3>Vous me contactez</h3>
-        <p>Décrivez la panne via le formulaire, par e-mail ou par téléphone.</p>
+        <span class="step__num">{{ forloop.index }}</span>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.text }}</p>
       </div>
-      <div class="step reveal">
-        <span class="step__num">2</span>
-        <h3>Diagnostic &amp; devis</h3>
-        <p>Je vous réponds sous 24 h avec un diagnostic et un devis gratuit.</p>
-      </div>
-      <div class="step reveal">
-        <span class="step__num">3</span>
-        <h3>Intervention</h3>
-        <p>Sur place ou à distance, je répare et je vous explique ce qui a été fait.</p>
-      </div>
+      {% endfor %}
     </div>
   </div>
 </section>
@@ -106,41 +89,55 @@ description: Dépannage Windows et Linux, installation de logiciels libres, assi
 <section class="section" id="distance">
   <div class="section-inner">
     <div class="info-grid">
+      {% for card in home.info.cards %}
       <article class="info-card reveal">
         <div class="service__icon" aria-hidden="true">
+          {% case card.icon %}
+          {% when 'remote' %}
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
-        </div>
-        <h3>Assistance à distance</h3>
-        <p>Dépannage et conseils pour vos systèmes Windows et Linux. J'interviens à distance pour résoudre vos incidents techniques et vous guider vers les meilleures alternatives logicielles libres.</p>
-        <ul class="info-list">
-          <li>✓ Prise en main sécurisée</li>
-          <li>✓ Sans déplacement</li>
-          <li>✓ Idéal pour les petits blocages</li>
-        </ul>
-      </article>
-
-      <article class="info-card reveal">
-        <div class="service__icon" aria-hidden="true">
+          {% when 'deposit' %}
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          {% endcase %}
         </div>
-        <h3>Dépôt sur place</h3>
-        <p>Vous pouvez déposer votre ordinateur sur place, sans rendez-vous, les lundi et mardi de 9 h à 18 h.</p>
+        <h3>{{ card.title }}</h3>
+        <p>{{ card.text }}</p>
         <ul class="info-list">
-          <li>✓ Lundi et mardi, 9 h – 18 h</li>
-          <li>✓ Devis gratuit avant intervention</li>
-          <li>✓ Zone : Portbail · Barneville-Carteret</li>
+          {% for point in card.points %}
+          <li>✓ {{ point }}</li>
+          {% endfor %}
         </ul>
       </article>
+      {% endfor %}
     </div>
+
+    {% if home.gallery.images and home.gallery.images.size > 0 %}
+    <div class="gallery-block">
+      <div class="section-head reveal">
+        <span class="kicker">{{ home.gallery.kicker }}</span>
+        <h2>{{ home.gallery.title }}</h2>
+        <p>{{ home.gallery.intro }}</p>
+      </div>
+      <div class="gallery-grid">
+        {% for item in home.gallery.images %}
+        <figure class="gallery-item reveal">
+          <img src="{{ item.image | relative_url }}" alt="{{ item.caption | default: 'Photo QuentinFormatique' | escape }}" loading="lazy">
+          {% if item.caption %}
+          <figcaption>{{ item.caption }}</figcaption>
+          {% endif %}
+        </figure>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
   </div>
 </section>
 
 <section class="section section-alt" id="contact">
   <div class="section-inner">
     <div class="section-head reveal">
-      <span class="kicker">Contact</span>
-      <h2>Un souci ? Parlons-en.</h2>
-      <p>Décrivez votre panne : je vous réponds sous 24 h avec un devis gratuit.</p>
+      <span class="kicker">{{ home.contact.kicker }}</span>
+      <h2>{{ home.contact.title }}</h2>
+      <p>{{ home.contact.intro }}</p>
     </div>
 
     <div class="contact-grid">
@@ -196,22 +193,22 @@ description: Dépannage Windows et Linux, installation de logiciels libres, assi
         <ul class="contact-list">
           <li>
             <span class="contact-label">E-mail</span>
-            <a href="mailto:quentinformatique50@proton.me">quentinformatique50@proton.me</a>
+            <a href="mailto:{{ home.contact.email }}">{{ home.contact.email }}</a>
           </li>
           <li>
             <span class="contact-label">Téléphone</span>
-            <a href="tel:+33766737664">+33 7 66 73 76 64</a>
+            <a href="tel:{{ home.contact.phone_href }}">{{ home.contact.phone_label }}</a>
           </li>
           <li>
             <span class="contact-label">Disponibilité</span>
-            <span>Lundi et mardi, 9 h – 18 h</span>
+            <span>{{ home.contact.hours }}</span>
           </li>
           <li>
             <span class="contact-label">Zone</span>
-            <span>Portbail · Barneville-Carteret</span>
+            <span>{{ home.contact.zone }}</span>
           </li>
         </ul>
-        <p class="contact-note">Devis gratuit et sans engagement. Réponse sous 24 h ouvrées.</p>
+        <p class="contact-note">{{ home.contact.note }}</p>
       </aside>
     </div>
   </div>

@@ -1,0 +1,223 @@
+media:
+  - name: images
+    label: Images du site
+    input: assets/img
+    output: /assets/img
+    categories: [image]
+    maxsize: 5MB
+    rename: safe
+
+content:
+  - name: home
+    label: Page d'accueil
+    type: file
+    path: _data/home.yml
+    fields:
+      - name: hero
+        label: Bandeau d'accueil
+        type: object
+        fields:
+          - name: eyebrow
+            label: Sur-titre
+            type: string
+          - name: title
+            label: Titre (1re ligne)
+            type: string
+            required: true
+          - name: title_highlight
+            label: Titre coloré (2e ligne)
+            type: string
+          - name: lead
+            label: Texte d'introduction
+            type: text
+          - name: primary_cta
+            label: Bouton principal
+            type: string
+          - name: secondary_cta
+            label: Bouton secondaire
+            type: string
+          - name: badges
+            label: Petits arguments
+            type: string
+            list: true
+          - name: card
+            label: Carte « Diagnostic système »
+            type: object
+            fields:
+              - name: title
+                label: Titre de la carte
+                type: string
+              - name: items
+                label: Lignes
+                type: object
+                list: true
+                fields:
+                  - name: label
+                    label: Libellé
+                    type: string
+                  - name: status
+                    label: Statut
+                    type: string
+              - name: foot
+                label: Bas de la carte
+                type: string
+
+      - name: services
+        label: Services
+        type: object
+        fields:
+          - name: kicker
+            label: Sur-titre
+            type: string
+          - name: title
+            label: Titre
+            type: string
+          - name: intro
+            label: Introduction
+            type: text
+          - name: items
+            label: Liste des services
+            type: object
+            list:
+              min: 1
+              max: 6
+              collapsible: true
+            fields:
+              - name: icon
+                label: Icône
+                type: select
+                options:
+                  values:
+                    - value: windows
+                      label: Windows (grille)
+                    - value: linux
+                      label: Linux (terminal)
+                    - value: open-source
+                      label: Open source (code)
+              - name: title
+                label: Titre
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+
+      - name: steps
+        label: Étapes
+        type: object
+        fields:
+          - name: kicker
+            label: Sur-titre
+            type: string
+          - name: title
+            label: Titre
+            type: string
+          - name: items
+            label: Liste des étapes
+            type: object
+            list:
+              min: 1
+              max: 6
+              collapsible: true
+            fields:
+              - name: title
+                label: Titre
+                type: string
+                required: true
+              - name: text
+                label: Texte
+                type: text
+
+      - name: info
+        label: Encarts d'information
+        type: object
+        fields:
+          - name: cards
+            label: Cartes
+            type: object
+            list:
+              min: 1
+              max: 4
+              collapsible: true
+            fields:
+              - name: icon
+                label: Icône
+                type: select
+                options:
+                  values:
+                    - value: remote
+                      label: Assistance à distance (écran)
+                    - value: deposit
+                      label: Dépôt sur place (horloge)
+              - name: title
+                label: Titre
+                type: string
+                required: true
+              - name: text
+                label: Texte
+                type: text
+              - name: points
+                label: Points clés (un par ligne)
+                type: string
+                list: true
+
+      - name: gallery
+        label: Galerie photos
+        type: object
+        fields:
+          - name: kicker
+            label: Sur-titre
+            type: string
+          - name: title
+            label: Titre
+            type: string
+          - name: intro
+            label: Introduction
+            type: text
+          - name: images
+            label: Photos
+            type: object
+            list: true
+            collapsible:
+              collapsed: false
+              summary: '{caption}'
+            fields:
+              - name: image
+                label: Image
+                type: image
+                required: true
+              - name: caption
+                label: Légende
+                type: string
+
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - name: kicker
+            label: Sur-titre
+            type: string
+          - name: title
+            label: Titre
+            type: string
+          - name: intro
+            label: Introduction
+            type: text
+          - name: email
+            label: Adresse e-mail
+            type: string
+          - name: phone_label
+            label: Téléphone (affiché)
+            type: string
+          - name: phone_href
+            label: Téléphone (format lien, ex. +33766737664)
+            type: string
+          - name: hours
+            label: Disponibilité
+            type: string
+          - name: zone
+            label: Zone d'intervention
+            type: string
+          - name: note
+            label: Note sous les coordonnées
+            type: text
