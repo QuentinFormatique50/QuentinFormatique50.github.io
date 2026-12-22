@@ -245,10 +245,10 @@ content:
             label: Adresse (2e ligne)
             type: string
           - name: query
-            label: Adresse recherchée dans Google Maps
+            label: Recherche Google Maps (nom + adresse)
             type: string
             required: true
-            description: Adresse complète utilisée pour centrer la carte et le lien « Ouvrir dans Google Maps ».
+            description: Nom de l'établissement suivi de l'adresse, pour afficher la fiche QuentinFormatique sur la carte et dans le lien « Ouvrir dans Google Maps ».
           - name: note
             label: Note sous l'adresse
             type: text

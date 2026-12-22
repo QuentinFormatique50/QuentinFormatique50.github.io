@@ -100,7 +100,7 @@ map:
   intro: Le local se trouve à Saint-Georges-de-la-Rivière, entre Portbail et Barneville-Carteret.
   address_line1: 11 rue du 18 Juin 1944
   address_line2: 50270 Saint-Georges-de-la-Rivière
-  query: "11 rue du 18 Juin 1944, 50270 Saint-Georges-de-la-Rivière"
+  query: "QuentinFormatique, 11 rue du 18 Juin 1944, 50270 Saint-Georges-de-la-Rivière"
   note: La carte Google Maps n'est chargée qu'après votre clic, pour éviter les cookies publicitaires.
   button_label: Afficher la carte
   link_label: Ouvrir dans Google Maps
