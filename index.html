@@ -196,6 +196,10 @@ description: Dépannage Windows et Linux, installation de logiciels libres, assi
             <a href="mailto:{{ home.contact.email }}">{{ home.contact.email }}</a>
           </li>
           <li>
+            <span class="contact-label">Adresse</span>
+            <span>{{ home.contact.address }}</span>
+          </li>
+          <li>
             <span class="contact-label">Téléphone</span>
             <a href="tel:{{ home.contact.phone_href }}">{{ home.contact.phone_label }}</a>
           </li>
@@ -210,6 +214,28 @@ description: Dépannage Windows et Linux, installation de logiciels libres, assi
         </ul>
         <p class="contact-note">{{ home.contact.note }}</p>
       </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="localisation">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="kicker">{{ home.map.kicker }}</span>
+      <h2>{{ home.map.title }}</h2>
+      <p>{{ home.map.intro }}</p>
+    </div>
+
+    <div class="map-card reveal">
+      <div class="map-placeholder" data-map>
+        <strong>{{ home.map.address_line1 }}</strong>
+        <span>{{ home.map.address_line2 }}</span>
+        <p>{{ home.map.note }}</p>
+        <div class="map-actions">
+          <button type="button" class="btn btn-primary" data-map-load data-map-src="https://www.google.com/maps?q={{ home.map.query | url_encode }}&amp;z=15&amp;output=embed">{{ home.map.button_label }}</button>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query={{ home.map.query | url_encode }}" target="_blank" rel="noopener">{{ home.map.link_label }}</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>

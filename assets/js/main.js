@@ -51,6 +51,25 @@
       reveals.forEach(function (el) { el.classList.add('in'); });
     }
 
+    /* Carte Google Maps chargée uniquement après un clic (pas de cookie avant consentement) */
+    var mapPlaceholder = document.querySelector('[data-map]');
+    if (mapPlaceholder) {
+      var mapButton = mapPlaceholder.querySelector('[data-map-load]');
+      if (mapButton) {
+        mapButton.addEventListener('click', function () {
+          var mapSrc = mapButton.getAttribute('data-map-src');
+          if (!mapSrc) return;
+          var iframe = document.createElement('iframe');
+          iframe.src = mapSrc;
+          iframe.title = 'Carte Google Maps — accès au local';
+          iframe.loading = 'lazy';
+          iframe.allowFullscreen = true;
+          iframe.referrerPolicy = 'no-referrer-when-downgrade';
+          mapPlaceholder.replaceWith(iframe);
+        });
+      }
+    }
+
     /* Formulaire de contact (FormSubmit) */
     var form = document.querySelector('#contact-form');
     if (!form) return;

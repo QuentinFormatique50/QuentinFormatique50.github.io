@@ -87,8 +87,20 @@ contact:
   title: Un souci ? Parlons-en.
   intro: "Décrivez votre panne : je vous réponds sous 24 h avec un devis gratuit."
   email: quentinformatique50@proton.me
+  address: "11 rue du 18 Juin 1944, 50270 Saint-Georges-de-la-Rivière"
   phone_label: +33 7 66 73 76 64
   phone_href: "+33766737664"
   hours: Lundi et mardi, 9 h – 18 h
   zone: Portbail · Barneville-Carteret
   note: Devis gratuit et sans engagement. Réponse sous 24 h ouvrées.
+
+map:
+  kicker: Localisation
+  title: Venez déposer votre ordinateur
+  intro: Le local se trouve à Saint-Georges-de-la-Rivière, entre Portbail et Barneville-Carteret.
+  address_line1: 11 rue du 18 Juin 1944
+  address_line2: 50270 Saint-Georges-de-la-Rivière
+  query: "11 rue du 18 Juin 1944, 50270 Saint-Georges-de-la-Rivière"
+  note: La carte Google Maps n'est chargée qu'après votre clic, pour éviter les cookies publicitaires.
+  button_label: Afficher la carte
+  link_label: Ouvrir dans Google Maps

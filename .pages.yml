@@ -206,6 +206,9 @@ content:
           - name: email
             label: Adresse e-mail
             type: string
+          - name: address
+            label: Adresse postale
+            type: string
           - name: phone_label
             label: Téléphone (affiché)
             type: string
@@ -221,3 +224,37 @@ content:
           - name: note
             label: Note sous les coordonnées
             type: text
+
+      - name: map
+        label: Localisation (carte Google Maps)
+        type: object
+        fields:
+          - name: kicker
+            label: Sur-titre
+            type: string
+          - name: title
+            label: Titre
+            type: string
+          - name: intro
+            label: Introduction
+            type: text
+          - name: address_line1
+            label: Adresse (1re ligne)
+            type: string
+          - name: address_line2
+            label: Adresse (2e ligne)
+            type: string
+          - name: query
+            label: Adresse recherchée dans Google Maps
+            type: string
+            required: true
+            description: Adresse complète utilisée pour centrer la carte et le lien « Ouvrir dans Google Maps ».
+          - name: note
+            label: Note sous l'adresse
+            type: text
+          - name: button_label
+            label: Texte du bouton d'affichage de la carte
+            type: string
+          - name: link_label
+            label: Texte du lien Google Maps
+            type: string

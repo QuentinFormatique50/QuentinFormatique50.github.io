@@ -44,6 +44,10 @@ Vous pouvez demander l'accès, la rectification, l'effacement ou la limitation d
 
 Vous pouvez également introduire une réclamation auprès de la **CNIL** ([cnil.fr](https://www.cnil.fr)).
 
+## Google Maps
+
+La carte de localisation en bas de page est fournie par **Google Maps** (Google Ireland Limited). Elle n'est chargée qu'après un clic sur le bouton « Afficher la carte » : tant que vous ne cliquez pas, aucune requête n'est envoyée à Google. En cliquant, vous acceptez que Google puisse déposer des cookies et traiter des données techniques (adresse IP, type de navigateur) selon sa [politique de confidentialité](https://policies.google.com/privacy).
+
 ## Cookies
 
-Ce site n'utilise **aucun cookie** de mesure d'audience ni de publicité.
+En dehors de la carte Google Maps, chargée uniquement à votre demande, ce site n'utilise **aucun cookie** de mesure d'audience ni de publicité.

@@ -478,6 +478,43 @@ img, svg { display: block; max-width: 100%; }
   color: var(--muted);
 }
 
+/* ---------- Localisation / carte ---------- */
+.map-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  min-height: 420px;
+  display: grid;
+}
+.map-card iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  border: 0;
+}
+.map-placeholder {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  padding: 48px 24px;
+  min-height: 420px;
+  background: linear-gradient(135deg, var(--brand-soft), var(--accent-soft));
+}
+.map-placeholder strong { color: var(--ink); font-size: 1.1rem; }
+.map-placeholder p { color: var(--muted); max-width: 480px; font-size: 0.95rem; }
+.map-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 6px;
+}
+
 /* ---------- Contact ---------- */
 .contact-grid {
   display: grid;
@@ -666,6 +703,7 @@ img, svg { display: block; max-width: 100%; }
   .section-inner, .hero-inner, .footer-inner { padding: 0 18px; }
   .section-head { margin-bottom: 32px; }
   .form-card, .info-card, .service, .step { padding: 22px; }
+  .map-card, .map-card iframe, .map-placeholder { min-height: 340px; }
   .field-row { grid-template-columns: 1fr; }
   .hero-badges { gap: 10px 16px; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
