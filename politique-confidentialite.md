@@ -29,7 +29,7 @@ Ces données servent à répondre à votre demande de devis. La base légale est
 
 ## Qui reçoit vos données ?
 
-- **Static Forms** ([staticforms.dev](https://www.staticforms.dev)), service d'envoi de formulaires, traite la soumission et la transmet par e-mail ; les demandes sont archivées dans son tableau de bord ;
+- **Static Forms** ([staticforms.dev](https://www.staticforms.dev)), service d'envoi de formulaires, traite la soumission et la transmet par e-mail ; les demandes sont archivées dans son tableau de bord, avec un **stockage des données dans l'Union européenne (Francfort)** ;
 - votre message est ensuite reçu sur la boîte **Proton Mail** de QuentinFormatique.
 
 Aucune donnée n'est vendue ni utilisée à des fins publicitaires.
