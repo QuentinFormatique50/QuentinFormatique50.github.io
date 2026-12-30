@@ -27,13 +27,11 @@ Les images envoyées sont stockées dans `assets/img/`. La galerie n'apparaît s
 
 ### 1. Formulaire de contact
 
-Le formulaire utilise [FormSubmit](https://formsubmit.co) (gratuit, sans compte) car GitHub Pages ne peut pas exécuter de code serveur. Web3Forms n'est plus utilisé : son offre gratuite bloque les sous-domaines gratuits comme `github.io` (le formulaire fonctionnait sur `localhost` mais pas en ligne).
+Le formulaire utilise [Static Forms](https://www.staticforms.dev) (offre gratuite : 250 envois par période de 30 jours) car GitHub Pages ne peut pas exécuter de code serveur. Il remplace FormSubmit, dont les envois prenaient 30 à 60 secondes, et Web3Forms, dont l'offre gratuite bloque les sous-domaines gratuits comme `github.io`.
 
-L'envoi se fait vers `quentinformatique50@proton.me` via l'attribut `action` du formulaire dans `index.html` ; le JavaScript bascule automatiquement sur l'endpoint AJAX (`https://formsubmit.co/ajax/…`).
+Le formulaire envoie ses données en JSON vers `https://api.staticforms.dev/submit` (attribut `action` du formulaire dans `index.html`). La clé API Static Forms (`apiKey`, champ caché) est publique par conception : elle permet seulement d'envoyer des messages, pas de les lire ni d'accéder au compte. Le formulaire inclut aussi un champ honeypot (`honeypot`) et l'objet du message (`subject`).
 
-**Activation obligatoire** : la première soumission déclenche un e-mail d'activation FormSubmit dans la boîte Proton Mail. Il faut cliquer une seule fois sur le lien « Activate Form » pour recevoir ensuite tous les messages. Tant que le formulaire n'est pas activé, les demandes sont mises en attente (30 jours) et un nouvel e-mail d'activation est envoyé.
-
-Pour changer l'adresse de réception, remplace l'adresse dans l'attribut `action` (et réactive le formulaire avec la nouvelle adresse).
+Pour changer l'adresse de réception, modifie le formulaire dans le tableau de bord Static Forms (l'adresse doit être vérifiée). Pour changer de clé API, remplace la valeur du champ `apiKey` dans `index.html` ; la règle de sécurité `connect-src` / `form-action` dans `_layouts/default.html` n'a besoin d'être modifiée que si le domaine du service change.
 
 ### 2. Mentions légales et confidentialité
 

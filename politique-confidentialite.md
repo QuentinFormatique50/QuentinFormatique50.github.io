@@ -7,7 +7,7 @@ permalink: /politique-confidentialite/
 
 # Politique de confidentialité
 
-Dernière mise à jour : 22 décembre 2026
+Dernière mise à jour : 30 décembre 2026
 
 ## Qui collecte vos données ?
 
@@ -29,7 +29,7 @@ Ces données servent à répondre à votre demande de devis. La base légale est
 
 ## Qui reçoit vos données ?
 
-- **FormSubmit** (Devro LABS), service d'envoi de formulaires, traite la soumission ;
+- **Static Forms** ([staticforms.dev](https://www.staticforms.dev)), service d'envoi de formulaires, traite la soumission et la transmet par e-mail ; les demandes sont archivées dans son tableau de bord ;
 - votre message est ensuite reçu sur la boîte **Proton Mail** de QuentinFormatique.
 
 Aucune donnée n'est vendue ni utilisée à des fins publicitaires.

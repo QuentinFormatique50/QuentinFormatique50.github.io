@@ -70,13 +70,13 @@
       }
     }
 
-    /* Formulaire de contact (FormSubmit) */
+    /* Formulaire de contact (Static Forms) */
     var form = document.querySelector('#contact-form');
     if (!form) return;
 
     var status = form.querySelector('.form-status');
     var submit = form.querySelector('button[type="submit"]');
-    var endpoint = form.action.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/');
+    var endpoint = form.action;
     var originalLabel = submit.textContent;
     var sending = false;
     var slowTimer = null;
@@ -89,10 +89,10 @@
       submit.disabled = true;
       submit.setAttribute('aria-busy', 'true');
       submit.textContent = 'Envoi en cours…';
-      showStatus('pending', "Envoi en cours… Merci de patienter, cela peut prendre quelques dizaines de secondes. Ne rechargez pas la page.");
+      showStatus('pending', 'Envoi en cours…');
       slowTimer = window.setTimeout(function () {
-        showStatus('pending', "L'envoi prend un peu plus de temps que prévu. Merci de patienter encore, ne rechargez pas la page.");
-      }, 15000);
+        showStatus('pending', "L'envoi prend un peu plus de temps que prévu. Merci de patienter, ne rechargez pas la page.");
+      }, 10000);
 
       var payload = {};
       new FormData(form).forEach(function (value, key) {
@@ -105,22 +105,24 @@
         body: JSON.stringify(payload)
       })
         .then(function (response) {
-          return response.json().then(function (data) {
-            return { ok: response.ok, data: data };
-          });
+          return response.json()
+            .catch(function () { return {}; })
+            .then(function (data) {
+              return { ok: response.ok, status: response.status, data: data || {} };
+            });
         })
         .then(function (result) {
-          if (result.ok && String(result.data.success) === 'true') {
+          if (result.ok && result.data.success === true) {
             form.reset();
             showStatus('ok', 'Merci ! Votre demande a bien été envoyée. Je vous réponds sous 24 h ouvrées.');
             return;
           }
-          var message = result.data.message || '';
-          if (/activation/i.test(message)) {
-            showStatus('err', "Le formulaire n'est pas encore actif. Écrivez directement à quentinformatique50@proton.me.");
+          if (result.status === 429) {
+            showStatus('err', "Trop de demandes ont été envoyées pour le moment. Réessayez plus tard ou écrivez à quentinformatique50@proton.me.");
             return;
           }
-          throw new Error(message || 'Erreur inconnue');
+          var details = result.data.error || {};
+          throw new Error(details.message || result.data.message || 'Erreur inconnue');
         })
         .catch(function () {
           showStatus('err', "L'envoi a échoué. Réessayez ou écrivez à quentinformatique50@proton.me.");
